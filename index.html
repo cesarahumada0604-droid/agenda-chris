@@ -395,10 +395,10 @@ const telWa = tel => { const d = String(tel || '').replace(/\D/g, '');
 // Mensaje que Chris le manda a la clienta al confirmar la hora
 function msgConfirmacion(r) {
   const st = D.config.studio, l = servsDe(r.servId), nom = String(r.nombre || '').split(' ')[0];
-  return `Hola ${nom}, ¡gracias por reservar en ${st.nombre}!\n\nTu hora quedó confirmada:\n` +
+  return `Hola ${nom}, ¡gracias por reservar en ${st.nombre}!\n\nSu hora quedó confirmada:\n` +
     (l.length ? l.map(s => '• ' + s.nombre).join('\n') + '\n' : '') +
     `Día: ${fechaLarga(r.fecha)}\nHora: ${r.hora}` + (st.direccion ? `\nDirección: ${st.direccion}` : '') +
-    `\n\nSi necesitas cambiar la hora, avísame por aquí. ¡Te espero!`;
+    `\n\nSi necesita cambiar la hora, avíseme por aquí. ¡La espero!`;
 }
 const linkConfirmacion = r => telWa(r.tel) ? 'https://wa.me/' + telWa(r.tel) + '?text=' + encodeURIComponent(msgConfirmacion(r)) : '';
 let numEjemplo = () => !/^\d{10,13}$/.test(D.config.studio.whatsapp) || D.config.studio.whatsapp === WA_EJEMPLO;
